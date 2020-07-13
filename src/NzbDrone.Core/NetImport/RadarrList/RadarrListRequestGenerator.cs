@@ -12,20 +12,11 @@ namespace NzbDrone.Core.NetImport.RadarrList
         public IHttpClient HttpClient { get; set; }
         public Logger Logger { get; set; }
 
-        public int MaxPages { get; set; }
-
-        public RadarrListRequestGenerator()
-        {
-            MaxPages = 3;
-        }
-
         public virtual NetImportPageableRequestChain GetMovies()
         {
             var pageableRequests = new NetImportPageableRequestChain();
 
-            var baseUrl = $"{Settings.APIURL.TrimEnd("/")}";
-
-            var request = new NetImportRequest($"{baseUrl}{Settings.Path}", HttpAccept.Json);
+            var request = new NetImportRequest(Settings.Url, HttpAccept.Json);
 
             request.HttpRequest.SuppressHttpError = true;
 
