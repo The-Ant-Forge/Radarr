@@ -277,19 +277,20 @@ namespace NzbDrone.Core.MediaFiles
             fileInfoStopwatch.Stop();
             _logger.Trace("Reprocessing existing files complete for: {0} [{1}]", movie, fileInfoStopwatch.Elapsed);
 
+            RemoveEmptyMovieFolder(movie.Path);
+
             var possibleExtraFiles = new List<string>();
 
             if (_configService.PlaceInRootFolder)
             {
                 _logger.Debug("PlaceInRootFolder: skipping extra file scan for {0} (shared root folder)", movie);
             }
-            else
+            else if (_diskProvider.FolderExists(movie.Path))
             {
-                var filesOnDisk = GetNonVideoFiles(movie.Path);
-                possibleExtraFiles = FilterPaths(movie.Path, filesOnDisk);
+                var extraFiles = GetNonVideoFiles(movie.Path);
+                possibleExtraFiles = FilterPaths(movie.Path, extraFiles);
             }
 
-            RemoveEmptyMovieFolder(movie.Path);
             CompletedScanning(movie, possibleExtraFiles);
         }
 
