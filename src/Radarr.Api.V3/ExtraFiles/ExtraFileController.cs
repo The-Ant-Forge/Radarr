@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using NzbDrone.Core.Configuration;
 using NzbDrone.Core.Extras.Files;
@@ -30,7 +32,8 @@ namespace Radarr.Api.V3.ExtraFiles
         }
 
         [HttpGet]
-        public List<ExtraFileResource> GetFiles(int movieId)
+        [Produces("application/json")]
+        public Ok<List<ExtraFileResource>> GetFiles(int movieId)
         {
             if (_configService.PlaceInRootFolder)
             {
@@ -47,7 +50,7 @@ namespace Radarr.Api.V3.ExtraFiles
             extraFiles.AddRange(metadataFiles.ToResource());
             extraFiles.AddRange(otherExtraFiles.ToResource());
 
-            return extraFiles;
+            return TypedResults.Ok(extraFiles);
         }
     }
 }
