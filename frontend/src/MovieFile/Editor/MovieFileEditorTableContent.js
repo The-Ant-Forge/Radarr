@@ -48,8 +48,8 @@ class MovieFileEditorTableContent extends Component {
                         key={item.id}
                         columns={columns}
                         {...item}
-                        onDeletePress={this.props.onDeletePress}
-                        onUnlinkPress={this.props.onUnlinkPress}
+                        onDeleteMovieFile={this.props.onDeletePress}
+                        onUnlinkMovieFile={this.props.onUnlinkPress}
                       />
                     );
                   })
