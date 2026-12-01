@@ -42,6 +42,7 @@ interface MovieFileRowProps
   > {
   columns: Column[];
   onDeleteMovieFile(movieFileId: number): void;
+  onUnlinkMovieFile(movieFileId: number): void;
 }
 
 function MovieFileEditorRow(props: MovieFileRowProps) {
@@ -60,6 +61,7 @@ function MovieFileEditorRow(props: MovieFileRowProps) {
     dateAdded,
     columns,
     onDeleteMovieFile,
+    onUnlinkMovieFile,
   } = props;
 
   const [
@@ -77,6 +79,17 @@ function MovieFileEditorRow(props: MovieFileRowProps) {
     setRemoveMovieFileModalOpen,
     setRemoveMovieFileModalClosed,
   ] = useModalOpenState(false);
+  const [
+    isUnlinkMovieFileModalOpen,
+    setUnlinkMovieFileModalOpen,
+    setUnlinkMovieFileModalClosed,
+  ] = useModalOpenState(false);
+
+  const handleUnlinkMovieFilePress = useCallback(() => {
+    onUnlinkMovieFile(id);
+
+    setUnlinkMovieFileModalClosed();
+  }, [id, onUnlinkMovieFile, setUnlinkMovieFileModalClosed]);
 
   const handleRemoveMovieFilePress = useCallback(() => {
     onDeleteMovieFile(id);
@@ -261,6 +274,12 @@ function MovieFileEditorRow(props: MovieFileRowProps) {
               ) : null}
 
               <IconButton
+                title={translate('UnlinkFile')}
+                name={icons.UNLINK}
+                onPress={setUnlinkMovieFileModalOpen}
+              />
+
+              <IconButton
                 title={translate('DeleteFile')}
                 name={icons.REMOVE}
                 onPress={setRemoveMovieFileModalOpen}
@@ -282,6 +301,16 @@ function MovieFileEditorRow(props: MovieFileRowProps) {
         isOpen={isMovieFileEditModalOpen}
         movieFileId={id}
         onModalClose={onMovieFileEditModalClose}
+      />
+
+      <ConfirmModal
+        isOpen={isUnlinkMovieFileModalOpen}
+        kind={kinds.WARNING}
+        title={translate('UnlinkMovieFile')}
+        message={translate('UnlinkMovieFileHelpText')}
+        confirmLabel={translate('Unlink')}
+        onConfirm={handleUnlinkMovieFilePress}
+        onCancel={setUnlinkMovieFileModalClosed}
       />
 
       <ConfirmModal
