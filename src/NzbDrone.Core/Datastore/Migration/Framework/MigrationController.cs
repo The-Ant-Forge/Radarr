@@ -68,6 +68,11 @@ namespace NzbDrone.Core.Datastore.Migration.Framework
 
             using (var scope = serviceProvider.CreateScope())
             {
+                ReleaseForkMigrationVersions(scope.ServiceProvider.GetRequiredService<IMigrationProcessor>());
+            }
+
+            using (var scope = serviceProvider.CreateScope())
+            {
                 var runner = scope.ServiceProvider.GetRequiredService<IMigrationRunner>();
 
                 MigrationContext.Current = migrationContext;
@@ -87,6 +92,36 @@ namespace NzbDrone.Core.Datastore.Migration.Framework
             sw.Stop();
 
             _logger.Debug("Took: {0}", sw.Elapsed);
+        }
+
+        // Fork migrations that were shipped under a version number upstream later claimed.
+        // Their VersionInfo rows are removed so the upstream migration runs; the fork migration
+        // is re-registered at 10000+ and is idempotent.
+        private static readonly (long Version, string Description)[] RelocatedForkMigrations =
+        {
+            (243, "add_last_disk_scan_time")
+        };
+
+        private void ReleaseForkMigrationVersions(IMigrationProcessor processor)
+        {
+            if (!processor.TableExists(null, "VersionInfo"))
+            {
+                return;
+            }
+
+            foreach (var (version, description) in RelocatedForkMigrations)
+            {
+                if (!processor.Exists("SELECT 1 FROM \"VersionInfo\" WHERE \"Version\" = {0} AND \"Description\" = '{1}'", version, description))
+                {
+                    continue;
+                }
+
+                _logger.Info("Releasing fork migration '{0}' from version {1} so the upstream migration can run", description, version);
+
+                processor.BeginTransaction();
+                processor.Execute("DELETE FROM \"VersionInfo\" WHERE \"Version\" = {0} AND \"Description\" = '{1}'", version, description);
+                processor.CommitTransaction();
+            }
         }
 
         private static string GetLoggableConnectionString(string connectionString, DatabaseType databaseType)
