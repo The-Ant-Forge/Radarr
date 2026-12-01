@@ -8,6 +8,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Diacritical;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -351,7 +352,7 @@ namespace Radarr.Http.Authentication
         private static string GetCleanInstanceName(string instanceName)
         {
             // Replace diacritics and replace non-word characters to ensure cookie name doesn't contain any valid URL characters not allowed in cookie names
-            instanceName = instanceName.RemoveAccent();
+            instanceName = instanceName.RemoveDiacritics();
             instanceName = CookieNameRegex.Replace(instanceName, string.Empty);
 
             return instanceName;
