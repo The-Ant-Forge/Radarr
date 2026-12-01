@@ -57,6 +57,10 @@ namespace NzbDrone.Core.Test.MovieTests
                   .Setup(s => s.GetMovieInfo(It.IsAny<int>()))
                   .Callback<int>((i) => { throw new MovieNotFoundException(i); });
 
+            Mocker.GetMock<IProvideMovieInfo>()
+                  .Setup(s => s.GetBulkMovieInfo(It.IsAny<List<int>>()))
+                  .Returns(new List<MovieMetadata>());
+
             Mocker.GetMock<IRootFolderService>()
                   .Setup(s => s.GetBestRootFolderPath(It.IsAny<string>(), null))
                   .Returns(string.Empty);
@@ -198,6 +202,10 @@ namespace NzbDrone.Core.Test.MovieTests
             Mocker.GetMock<IMovieService>()
                 .Setup(s => s.GetAllMovies())
                 .Returns(new List<Movie> { movie1, movie2 });
+
+            Mocker.GetMock<IProvideMovieInfo>()
+                .Setup(s => s.GetBulkMovieInfo(It.IsAny<List<int>>()))
+                .Returns(new List<MovieMetadata> { movie1.MovieMetadata.Value });
 
             Mocker.GetMock<IAutoTaggingService>()
                 .Setup(s => s.GetTagChanges(It.IsAny<Movie>()))

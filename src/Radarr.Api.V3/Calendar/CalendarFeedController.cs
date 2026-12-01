@@ -119,7 +119,7 @@ namespace Radarr.Api.V3.Calendar
             occurrence.Uid = "Radarr_movie_" + movie.Id + eventType;
             occurrence.Status = movie.Status == MovieStatusType.Announced ? EventStatus.Tentative : EventStatus.Confirmed;
 
-            occurrence.Start = new CalDateTime(date.Value, false);
+            occurrence.Start = new CalDateTime(date.Value.Year, date.Value.Month, date.Value.Day);
             occurrence.End = occurrence.Start;
 
             occurrence.Description = movie.Overview ?? string.Empty;
