@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using FluentAssertions;
-using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Moq;
 using NUnit.Framework;
 using NzbDrone.Core.Movies;
@@ -51,7 +51,7 @@ public class CalendarFeedControllerFixture
         _movieService.Setup(s => s.GetMoviesBetweenDates(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<bool>()))
             .Returns(new List<Movie>());
 
-        var result = _controller.GetCalendarFeed() as ContentResult;
+        var result = _controller.GetCalendarFeed().Result as ContentHttpResult;
 
         result.Should().NotBeNull();
         result.ContentType.Should().Be("text/calendar");
@@ -68,10 +68,10 @@ public class CalendarFeedControllerFixture
         _movieService.Setup(s => s.GetMoviesBetweenDates(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<bool>()))
             .Returns(movies);
 
-        var result = _controller.GetCalendarFeed() as ContentResult;
+        var result = _controller.GetCalendarFeed().Result as ContentHttpResult;
 
-        result.Content.Should().Contain("The Temporal Paradox");
-        result.Content.Should().Contain("VCALENDAR");
+        result.ResponseContent.Should().Contain("The Temporal Paradox");
+        result.ResponseContent.Should().Contain("VCALENDAR");
     }
 
     [Test]
@@ -85,7 +85,8 @@ public class CalendarFeedControllerFixture
         _movieService.Verify(s => s.GetMoviesBetweenDates(
             It.Is<DateTime>(d => d >= DateTime.Today.AddDays(-365)),
             It.IsAny<DateTime>(),
-            It.IsAny<bool>()), Times.Once);
+            It.IsAny<bool>()),
+            Times.Once);
     }
 
     [Test]
@@ -99,7 +100,8 @@ public class CalendarFeedControllerFixture
         _movieService.Verify(s => s.GetMoviesBetweenDates(
             It.IsAny<DateTime>(),
             It.Is<DateTime>(d => d <= DateTime.Today.AddDays(365)),
-            It.IsAny<bool>()), Times.Once);
+            It.IsAny<bool>()),
+            Times.Once);
     }
 
     [Test]
@@ -113,7 +115,8 @@ public class CalendarFeedControllerFixture
         _movieService.Verify(s => s.GetMoviesBetweenDates(
             DateTime.Today,
             DateTime.Today,
-            It.IsAny<bool>()), Times.Once);
+            It.IsAny<bool>()),
+            Times.Once);
     }
 
     [Test]
@@ -134,10 +137,10 @@ public class CalendarFeedControllerFixture
         _movieService.Setup(s => s.GetMoviesBetweenDates(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<bool>()))
             .Returns(movies);
 
-        var result = _controller.GetCalendarFeed(tags: "valid,unknown") as ContentResult;
+        var result = _controller.GetCalendarFeed(tags: "valid,unknown").Result as ContentHttpResult;
 
         result.Should().NotBeNull();
-        result.Content.Should().Contain("Tagged Film");
+        result.ResponseContent.Should().Contain("Tagged Film");
     }
 
     [Test]
@@ -150,10 +153,10 @@ public class CalendarFeedControllerFixture
         _movieService.Setup(s => s.GetMoviesBetweenDates(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<bool>()))
             .Returns(new List<Movie> { movie });
 
-        var result = _controller.GetCalendarFeed() as ContentResult;
+        var result = _controller.GetCalendarFeed().Result as ContentHttpResult;
 
         result.Should().NotBeNull();
-        result.Content.Should().Contain("Minimal Data Film");
+        result.ResponseContent.Should().Contain("Minimal Data Film");
     }
 
     [Test]
@@ -164,9 +167,9 @@ public class CalendarFeedControllerFixture
         _movieService.Setup(s => s.GetMoviesBetweenDates(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<bool>()))
             .Returns(new List<Movie> { movie });
 
-        var result = _controller.GetCalendarFeed() as ContentResult;
+        var result = _controller.GetCalendarFeed().Result as ContentHttpResult;
 
-        result.Content.Should().NotContain("No Date Film");
+        result.ResponseContent.Should().NotContain("No Date Film");
     }
 
     [Test]
@@ -178,9 +181,9 @@ public class CalendarFeedControllerFixture
             .Returns(new List<Movie> { movie });
 
         var result = _controller.GetCalendarFeed(
-            releaseTypes: new List<CalendarReleaseType> { CalendarReleaseType.DigitalRelease }) as ContentResult;
+            releaseTypes: new List<CalendarReleaseType> { CalendarReleaseType.DigitalRelease }).Result as ContentHttpResult;
 
-        result.Content.Should().Contain("Digital Release");
-        result.Content.Should().NotContain("Theatrical Release");
+        result.ResponseContent.Should().Contain("Digital Release");
+        result.ResponseContent.Should().NotContain("Theatrical Release");
     }
 }

@@ -115,7 +115,8 @@ namespace NzbDrone.Core.Test.MediaFiles.DiskScanServiceTests
                   .Verify(v => v.GetImportDecisions(
                       It.Is<List<string>>(l => l.Count == 1 && l[0] == movie1File),
                       _movie1,
-                      false), Times.Once());
+                      false),
+                      Times.Once());
         }
 
         [Test]
@@ -135,7 +136,8 @@ namespace NzbDrone.Core.Test.MediaFiles.DiskScanServiceTests
                   .Verify(v => v.GetImportDecisions(
                       It.Is<List<string>>(l => l.Count == 1 && l[0] == movieFile),
                       _movie1,
-                      false), Times.Once());
+                      false),
+                      Times.Once());
         }
 
         [Test]
@@ -156,7 +158,8 @@ namespace NzbDrone.Core.Test.MediaFiles.DiskScanServiceTests
                   .Verify(v => v.GetImportDecisions(
                       It.Is<List<string>>(l => l.Count == 0),
                       _movie1,
-                      false), Times.Once());
+                      false),
+                      Times.Once());
         }
 
         [Test]
@@ -178,7 +181,8 @@ namespace NzbDrone.Core.Test.MediaFiles.DiskScanServiceTests
                   .Verify(v => v.GetImportDecisions(
                       It.Is<List<string>>(l => l.Count == 1 && l[0] == noYearFile),
                       _movie1,
-                      false), Times.Once());
+                      false),
+                      Times.Once());
         }
 
         [Test]
@@ -199,7 +203,8 @@ namespace NzbDrone.Core.Test.MediaFiles.DiskScanServiceTests
             // Extra files should be empty
             Mocker.GetMock<IEventAggregator>()
                   .Verify(v => v.PublishEvent(It.Is<MovieScannedEvent>(
-                      c => c.Movie != null && c.PossibleExtraFiles.Count == 0)), Times.Once());
+                      c => c.Movie != null && c.PossibleExtraFiles.Count == 0)),
+                      Times.Once());
         }
 
         [Test]
@@ -241,7 +246,8 @@ namespace NzbDrone.Core.Test.MediaFiles.DiskScanServiceTests
                   .Verify(v => v.GetImportDecisions(
                       It.Is<List<string>>(l => l.Count == 2),
                       _movie1,
-                      false), Times.Once());
+                      false),
+                      Times.Once());
         }
 
         [Test]

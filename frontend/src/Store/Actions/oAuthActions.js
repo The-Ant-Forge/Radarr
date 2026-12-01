@@ -41,6 +41,7 @@ export const resetOAuth = createAction(RESET_OAUTH);
 //
 // Helpers
 
+/* eslint-disable no-underscore-dangle -- window._oauthCallbacks is shared with frontend/src/oauth.html */
 // Per-flow OAuth callback map keyed by nonce.
 // Each popup gets a unique window.name which oauth.html uses to look up the right callback.
 if (!window._oauthCallbacks) {

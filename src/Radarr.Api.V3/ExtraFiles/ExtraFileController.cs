@@ -37,7 +37,7 @@ namespace Radarr.Api.V3.ExtraFiles
         {
             if (_configService.PlaceInRootFolder)
             {
-                return new List<ExtraFileResource>();
+                return TypedResults.Ok(new List<ExtraFileResource>());
             }
 
             var extraFiles = new List<ExtraFileResource>();
