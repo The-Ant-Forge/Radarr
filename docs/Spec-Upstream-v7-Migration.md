@@ -36,7 +36,7 @@
    before replacing the live install. Migration 243 (multi-stream media info) is
    one-way — the only rollback is restoring the DB backup.
 6. Update `CLAUDE.md` (prereqs: .NET 10, Node 24), `README.md`, `docs/TODO.md`.
-7. Release as `v7.1.1.<build>-antforge.<N>`.
+7. Release as `v7.1.0.10948-antforge.<N>` (upstream has not published a 7.1.1 build; the version part names the last released upstream base). Shipped as `v7.1.0.10948-antforge.290` on 2026-12-01.
 
 ## Rollback
 

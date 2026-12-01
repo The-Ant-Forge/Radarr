@@ -6,7 +6,7 @@ This fork adds features, performance improvements, and bug fixes on top of upstr
 
 ## Platform
 
-Aligned with upstream Radarr **v7.1.1** on **.NET 10** and **Node.js 24** (.NET 8 reached end of support in November 2026). This brings upstream's OIDC login, Trusted Networks / hostname validation, multi-stream audio and subtitle media info, RQBit and full Transmission label support, Trakt Smart Lists and ~200 other fixes. See [Spec-Upstream-v7-Migration.md](docs/Spec-Upstream-v7-Migration.md).
+Aligned with upstream Radarr **v7.1.0.10948** plus `develop` through the 7.1.1 version bump, on **.NET 10** and **Node.js 24** (.NET 8 reached end of support in November 2026). This brings upstream's OIDC login, Trusted Networks / hostname validation, multi-stream audio and subtitle media info, RQBit and full Transmission label support, Trakt Smart Lists and ~200 other fixes. See [Spec-Upstream-v7-Migration.md](docs/Spec-Upstream-v7-Migration.md).
 
 ## Features
 
@@ -52,7 +52,7 @@ Two rounds of code review (43 findings, 40 resolved). See [Code-Review-260313.md
 
 ## Upstream Radarr
 
-Based on upstream v7.1.1 (.NET 10). Cherry-picks are taken individually rather than merging, as the histories have diverged. See [CLAUDE.md](CLAUDE.md) for the merge strategy.
+Based on upstream v7.1.0.10948 + develop @ `d20831d75` (.NET 10). Cherry-picks are taken individually rather than merging, as the histories have diverged. See [CLAUDE.md](CLAUDE.md) for the merge strategy.
 
 For upstream documentation:
 - [Wiki](https://wiki.servarr.com/radarr)
