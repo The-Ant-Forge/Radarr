@@ -15,7 +15,7 @@ set -euo pipefail
 
 DEV_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD_OUTPUT="$DEV_ROOT/_output"
-BACKEND_BUILD="$BUILD_OUTPUT/net8.0/win-x64"
+BACKEND_BUILD="$BUILD_OUTPUT/net10.0/win-x64"
 LIVE_DIR="/d/Apps/Radarr"
 LIVE_BIN="$LIVE_DIR/bin"
 LIVE_UI="$LIVE_BIN/UI"
@@ -54,7 +54,7 @@ build_backend() {
     # TreatWarningsAsErrors=false: upstream WinForms code has SA1200 warnings
     # that we can't fix without diverging; suppress for tray app only
     dotnet publish src/NzbDrone/Radarr.csproj \
-        -c Release -r win-x64 -f net8.0-windows \
+        -c Release -r win-x64 -f net10.0-windows \
         --self-contained true \
         -o "$BACKEND_BUILD/" \
         -p:Platform=Posix \

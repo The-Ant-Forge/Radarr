@@ -4,6 +4,10 @@ A fork of [Radarr](https://github.com/Radarr/Radarr) — movie collection manage
 
 This fork adds features, performance improvements, and bug fixes on top of upstream Radarr. It is a standalone repository; the upstream remote is retained for cherry-picking useful commits.
 
+## Platform
+
+Aligned with upstream Radarr **v7.1.1** on **.NET 10** and **Node.js 24** (.NET 8 reached end of support in November 2026). This brings upstream's OIDC login, Trusted Networks / hostname validation, multi-stream audio and subtitle media info, RQBit and full Transmission label support, Trakt Smart Lists and ~200 other fixes. See [Spec-Upstream-v7-Migration.md](docs/Spec-Upstream-v7-Migration.md).
+
 ## Features
 
 **Place in Root Folder** — Place movie files directly in the root folder instead of creating per-movie subfolders. Useful for flat library layouts or external organisation tools. Includes title-based file filtering with year validation and path deduplication. See [Spec-No-Folders.md](docs/Spec-No-Folders.md).
@@ -48,7 +52,7 @@ Two rounds of code review (43 findings, 40 resolved). See [Code-Review-260313.md
 
 ## Upstream Radarr
 
-Based on upstream v6.1.2. Cherry-picks are taken individually rather than merging, as the histories have diverged. See [CLAUDE.md](CLAUDE.md) for the merge strategy.
+Based on upstream v7.1.1 (.NET 10). Cherry-picks are taken individually rather than merging, as the histories have diverged. See [CLAUDE.md](CLAUDE.md) for the merge strategy.
 
 For upstream documentation:
 - [Wiki](https://wiki.servarr.com/radarr)
@@ -59,7 +63,7 @@ For upstream documentation:
 See [CLAUDE.md](CLAUDE.md) for full build instructions, project structure, and deployment setup.
 
 ```bash
-# Prerequisites: .NET 8 SDK, Node.js 20.x, Yarn (corepack enable)
+# Prerequisites: .NET 10 SDK, Node.js 24.x, Yarn (corepack enable)
 
 # Backend (self-contained, win-x64)
 dotnet msbuild -restore src/Radarr.sln -p:Configuration=Release -p:Platform=Posix \

@@ -7,7 +7,10 @@ Movie collection manager for Usenet/BitTorrent. Users select movies via web UI (
 - **Backend**: C# .NET (solution at `src/Radarr.sln`)
 - **Frontend**: React/TypeScript with webpack (`frontend/src/`)
 - **API**: REST API v3 (`src/Radarr.Api.V3/`)
-- **Database**: SQLite (migrations in `src/NzbDrone.Core/Datastore/`)
+- **Database**: SQLite (migrations in `src/NzbDrone.Core/Datastore/Migration/`)
+  - **Fork migrations use version 10000+** (e.g. `10001_add_last_disk_scan_time`) so they never
+    collide with upstream numbering. If a fork migration ever ships under an upstream-range
+    number, relocate it and add it to `RelocatedForkMigrations` in `MigrationController`.
 
 ## Key Backend Projects
 | Directory | Purpose |
@@ -28,9 +31,9 @@ Movie collection manager for Usenet/BitTorrent. Users select movies via web UI (
 - Tests use NUnit; test projects mirror source (`NzbDrone.Core.Test/` tests `NzbDrone.Core/`)
 
 ## Prerequisites
-- **.NET 8 SDK** (project targets `net8.0`; CONTRIBUTING.md says .NET6 but that's outdated)
+- **.NET 10 SDK** (project targets `net10.0`; `global.json` pins the SDK version)
 - **Visual Studio 2022** v17.8+ or Rider (or VS Code with C# Dev Kit)
-- **Node.js 20.x** (not 18, not 21 — only 20)
+- **Node.js 24.x**
 - **Yarn** via corepack: `corepack enable`
 
 ## Build & Run
@@ -41,7 +44,7 @@ dotnet msbuild -restore src/Radarr.sln -p:Configuration=Release -p:Platform=Posi
 # Backend — all platforms (for releases)
 dotnet msbuild -restore src/Radarr.sln -p:Configuration=Debug -p:Platform=Posix -t:PublishAllRids
 
-# Backend (VS): set startup project to Radarr.Console, framework net8.0
+# Backend (VS): set startup project to Radarr.Console, framework net10.0
 
 # Frontend
 yarn install
@@ -58,7 +61,7 @@ entire `bin/` folder is replaced on each deploy — no version-mismatch issues.
 
 | Build output | Live install |
 |---|---|
-| `_output/net8.0/win-x64/*` (self-contained) | `D:\Apps\Radarr\bin\` (replaced entirely) |
+| `_output/net10.0/win-x64/*` (self-contained) | `D:\Apps\Radarr\bin\` (replaced entirely) |
 | `_output/UI/` | `D:\Apps\Radarr\bin\UI\` |
 
 ### Deploy script
