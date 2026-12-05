@@ -103,6 +103,7 @@ yarn stylelint-windows --fix   # for CSS changes
 - NUnit for unit/integration/automation tests
 - Test projects mirror source: `NzbDrone.Core.Test/` → `NzbDrone.Core/`
 - Run via VS Test Explorer or `./test.sh <PLATFORM> <TYPE> <COVERAGE>`
+- CI: `.github/workflows/ci.yml` runs on push to `develop` — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build.
 - 80% coverage required on new code
 
 ## Localization
