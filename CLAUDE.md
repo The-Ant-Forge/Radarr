@@ -154,6 +154,8 @@ git cherry-pick <sha>                         # pick what we need
 
 Conflict hotspots: validators, DiskScanService, RefreshMovieService, frontend Settings/MediaManagement.
 
+Upstream's `.github/` (workflows, issue/PR templates, funding, labeler config) was removed on 2026-12-05: issues are disabled here and none of those workflows ran on this fork. When picking up upstream changes, resolve modify/delete conflicts under `.github/` with `git rm -r --ignore-unmatch .github`.
+
 ### Feature strategy
 Custom features (PlaceInRootFolder, RefreshMonitoredOnly, UnmonitorOnCutoffMet) are
 implemented as config toggles disabled by default. UpdateMechanism is set to External
