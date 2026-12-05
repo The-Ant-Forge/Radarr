@@ -6,9 +6,8 @@
 # excludes for a plain unit run).
 name: CI
 
+# Manual only: gates run locally, so there is no need to spend runner minutes on every push.
 on:
-  push:
-    branches: [develop]
   workflow_dispatch:
 
 permissions:
