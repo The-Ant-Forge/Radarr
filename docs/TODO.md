@@ -20,21 +20,17 @@ From docs/Code-Review-260313.md
 ## Follow-ups from the upstream v7 migration (2026-12-01)
 
 - [ ] Uninstall .NET 8 SDK/runtimes once v7 has run stable for a few days (`winget uninstall Microsoft.DotNet.SDK.8`)
-- [ ] Investigate 4 failing tests believed pre-existing: `UpgradeMediaFileServiceFixture` (2, also fail on upstream code), `NewznabCapabilitiesProviderFixture.should_not_throw_on_xml_data_unexpected` (order-dependent), `MoveFolder_should_rename_caseinsensitive_folder` (drive-letter case on Windows)
+- [x] Failing tests: `UpgradeMediaFileServiceFixture` (2) and `NewznabCapabilitiesProviderFixture.should_not_throw_on_xml_data_unexpected` were undeclared (legitimate) logs, now declared. `MoveFolder_should_rename_caseinsensitive_folder` no longer fails (full Debug unit suite, 0 failures on Windows, 2026-12-05)
 - [ ] Configure Allowed Hosts in General settings (new upstream v7 health warning)
 
 ## CI and releases
 
-GitHub Actions is enabled again. `ci.yml` is manual-only (gates run locally) and builds Release (see the item below); `release.yml` builds and attaches the Windows x64 package.
+GitHub Actions is enabled again. `ci.yml` is manual-only (gates run locally) and builds and tests Debug; `release.yml` builds and attaches the Windows x64 package.
 
 - [x] **Release workflow** — `.github/workflows/release.yml`: tag push or `workflow_dispatch` (optional `tag`),
   builds win-x64 (backend + tray app + UI) on windows-latest via `build.sh`, uploads `Radarr.<tag>.windows-core-x64.zip` + `.sha256`,
   attaches to the release (draft created if missing). No installer (Inno Setup) or win-x86 — add if wanted.
-- [ ] **Declare expected logs in tests** — in a Debug build, `LoggingTest` fails any test that
-  logs a Warn/Error it did not declare. 3 tests do: `UpgradeMediaFileServiceFixture` (2, warn
-  "existing movie file missing from disk") and `NewznabCapabilitiesProviderFixture.should_not_throw_on_xml_data_unexpected`.
-  Look at each — is the log legitimate? — then add `ExceptionVerification.ExpectedWarns(n)` /
-  `ExpectedErrors(n)`. Once done, CI can go back to `-c Debug`.
+- [x] **Declare expected logs in tests** — done; CI builds and tests Debug again so `LoggingTest`'s undeclared Warn/Error check runs there.
 
 ## Feature Ideas
 

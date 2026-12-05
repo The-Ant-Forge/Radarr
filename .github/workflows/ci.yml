@@ -31,15 +31,12 @@ jobs:
         with:
           global-json-file: global.json
 
-      # Release, as upstream's pipeline used: the undeclared-warn/error log check in
-      # LoggingTest only runs in Debug. We build Debug locally and see those there;
-      # declaring them in the tests is tracked in docs/TODO.md.
       - name: Build
-        run: dotnet build src/Radarr.sln -c Release
+        run: dotnet build src/Radarr.sln -c Debug
 
       - name: Unit tests
         run: >-
-          dotnet test src/Radarr.sln -c Release --no-build
+          dotnet test src/Radarr.sln -c Debug --no-build
           --filter "Category!=ManualTest&Category!=IntegrationTest&Category!=AutomationTest&Category!=WINDOWS"
 
   frontend:
