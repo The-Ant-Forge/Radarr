@@ -103,7 +103,8 @@ yarn stylelint-windows --fix   # for CSS changes
 - NUnit for unit/integration/automation tests
 - Test projects mirror source: `NzbDrone.Core.Test/` → `NzbDrone.Core/`
 - Run via VS Test Explorer or `./test.sh <PLATFORM> <TYPE> <COVERAGE>`
-- CI: `.github/workflows/ci.yml` runs on push to `develop` — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build. **Actions are disabled on the repo (2026-12-05)** to save runner minutes — the workflow is kept for when it is re-enabled (Settings → Actions, or `gh api -X PUT repos/The-Ant-Forge/<repo>/actions/permissions -F enabled=true`). Gates run locally. Builds Release, so the Debug-only undeclared-log check does not run in CI.
+- CI: `.github/workflows/ci.yml` is **manual only** (`workflow_dispatch`; `gh workflow run ci.yml -R The-Ant-Forge/Radarr`) — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build. Gates run locally. Builds Release, so the Debug-only undeclared-log check does not run in CI.
+- Releases: `.github/workflows/release.yml` builds the Windows x64 package (backend + tray app `Radarr.exe` + UI, laid out like an upstream Windows zip) on `windows-latest` via `build.sh --backend --frontend --packages -r win-x64`, stamping the assembly version from the tag. Push a `v*` tag or `gh workflow run release.yml -R The-Ant-Forge/Radarr -f tag=<tag>` to attach `Radarr.<tag>.windows-core-x64.zip` + `.sha256` to that tag's release (draft is created if none exists); dispatch with no tag is a test build that only uploads a workflow artifact. Note: plain `gh` in this checkout resolves to upstream `Radarr/Radarr` — always pass `-R The-Ant-Forge/Radarr`.
 - 80% coverage required on new code
 
 ## Localization
